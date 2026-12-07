@@ -185,6 +185,9 @@ section h2{font-size:26px;margin-bottom:28px;}
 .highlights li{display:flex;flex-direction:column;gap:6px;}
 .highlights strong{font-family:var(--font-display);font-size:15px;font-weight:600;}
 .highlights span{font-size:13px;line-height:1.5;color:var(--ink-muted);}
+/* o card principal tem quatro destaques: dois a dois, porque quatro colunas ficam estreitas na largura do card */
+.highlights.quatro{grid-template-columns:repeat(2,1fr);}
+@media (max-width:720px){.highlights.quatro{grid-template-columns:1fr;}}
 
 .case-details{margin-top:22px;}
 .case-details summary{

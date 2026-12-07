@@ -100,6 +100,8 @@
         "AWS",
         "Amazon S3",
         "Amazon SES",
+        "Modelos de linguagem (LLM)",
+        "Amazon Bedrock",
         "PyTorch",
         "Machine Learning"
       ],
@@ -141,7 +143,7 @@
         "TypeScript"
       ],
       "runtimePlatform": "Spring Boot",
-      "description": "Sistema de caixa e vendas multi-tenant para pequenos negócios. Monolito modular em Java, Spring Boot e Spring Modulith, com PWA React que opera offline, sincronização idempotente e PostgreSQL. Integração Pix com dois provedores, em homologação. Implantado em VPS, com CI, backups cifrados no Amazon S3, restauração ensaiada e resumo de cada caixa fechado por e-mail pelo Amazon SES.",
+      "description": "Sistema de caixa e vendas multi-tenant para pequenos negócios. Monolito modular em Java, Spring Boot e Spring Modulith, com PWA React que opera offline, sincronização idempotente e PostgreSQL. Integração Pix com dois provedores, em homologação. Implantado em VPS, com CI, backups cifrados no Amazon S3, restauração ensaiada e resumo de cada caixa fechado por e-mail pelo Amazon SES. Leitura de catálogo e de pedidos por modelo de linguagem, com eval e conferências sem modelo, pronta e desligada em produção.",
       "author": {
         "@id": "https://elias-costa.github.io/#person"
       }
@@ -278,14 +280,15 @@
         <p class="case-ownership"><strong>Minha atuação:</strong> produto, modelagem de domínio, backend, PWA, testes, implantação e manutenção.</p>
         <div class="tags" aria-label="Tecnologias do ECRX Caixa">
           <span class="tag">Java 21</span><span class="tag">Spring Boot 4</span><span class="tag">Spring Modulith</span><span class="tag">JPA/Hibernate</span>
-          <span class="tag">Spring Security</span><span class="tag">PostgreSQL + Flyway</span><span class="tag">Pix (Efí e Inter)</span>
+          <span class="tag">Spring Security</span><span class="tag">PostgreSQL + Flyway</span><span class="tag">Pix (Efí e Inter)</span><span class="tag">LLM: Ollama e Bedrock</span>
           <span class="tag">React + TypeScript</span><span class="tag">PWA + IndexedDB</span><span class="tag">JUnit + Testcontainers</span>
           <span class="tag">Docker + GitHub Actions</span><span class="tag">Amazon S3 + SES</span>
         </div>
-        <p class="case-metrics"><span>mais de 900 testes automatizados</span> · <span>9 módulos</span> · <span>33 migrações Flyway</span></p>
-        <ul class="highlights">
-          <li><strong>Regras protegidas</strong><span>Domínio independente de framework, autorização por perfil e isolamento entre contas.</span></li>
+        <p class="case-metrics"><span>mais de 2 mil testes automatizados</span> · <span>12 módulos</span> · <span>no ar desde novembro de 2026</span></p>
+        <ul class="highlights quatro">
+          <li><strong>Regras protegidas</strong><span>Domínio independente de framework, autorização por perfil e isolamento entre contas testado em cada tabela.</span></li>
           <li><strong>Atendimento offline</strong><span>Operações guardadas no aparelho e reenviadas sem duplicar seus efeitos.</span></li>
+          <li><strong>IA com conferência</strong><span>Leitura de catálogo e de pedidos por modelo de linguagem, medida por eval e conferida sem modelo.</span></li>
           <li><strong>Operação própria</strong><span>VPS, CI, monitoramento e backup cifrado no Amazon S3, com restauração ensaiada.</span></li>
         </ul>
         <details class="case-details">
@@ -308,6 +311,10 @@
               <p>Entre os módulos, a venda, o dinheiro na gaveta e a baixa de estoque confirmam na mesma transação. O resumo do caixa fechado, enviado ao administrador por e-mail pelo Amazon SES em São Paulo, é a exceção: o fechamento grava o evento no outbox na mesma transação, e o envio acontece depois do commit, fora dela. A entrega que falha ou que um reinício deixa pela metade volta por uma tarefa agendada, por até 24 horas.</p>
             </div>
             <div class="decision">
+              <h4>O modelo propõe, uma pessoa confere</h4>
+              <p>O cadastro do catálogo por foto ou texto e o pedido colado que vira comanda passam por um modelo de linguagem atrás de uma interface própria, com um adaptador para o Ollama e outro para o Amazon Bedrock em São Paulo, sem framework de IA. A saída segue um JSON Schema; no pedido, cada item aponta pela posição numa lista que o aparelho enviou, e conferências sem modelo comparam o trecho lido e o tamanho do item com o texto original. Um eval com gabarito mede acerto e itens inventados contra um patamar de produção e contra uma referência sem IA. O modelo local medido acertou 57,6% dos itens do pedido, contra um patamar de 90%, e por isso as leituras estão prontas e desligadas no servidor publicado.</p>
+            </div>
+            <div class="decision">
               <h4>Implantar inclui saber restaurar</h4>
               <p>O CI verifica testes, build e avisos de segurança antes de publicar as imagens. A aplicação roda em uma VPS no Brasil, com backups do PostgreSQL de hora em hora, cifrados antes do envio ao Amazon S3, na região de São Paulo. A restauração foi ensaiada em banco vazio, localmente e na VPS, com conferência dos dados recuperados. O monitoramento acompanha a aplicação, as recusas e a cópia.</p>
             </div>
@@ -317,7 +324,7 @@
           <a href="https://caixa.ecrxtecnologia.com.br/" class="case-link" target="_blank" rel="noopener">ver o produto no ar →</a>
           <a href="https://github.com/Elias-Costa/ecrx-caixa" class="case-link" target="_blank" rel="noopener">código no GitHub →</a>
         </div>
-        <p class="case-status">Implantado e em preparação para o piloto, por enquanto só com contas de teste. O Pix integrado já foi exercitado no ambiente de testes do Inter, e a Efí ainda aguarda as credenciais de homologação. Enquanto ele não entra em produção, o Pix é lançado à mão.</p>
+        <p class="case-status">Implantado e em preparação para o piloto, por enquanto só com contas de teste. O Pix integrado já foi exercitado no ambiente de testes do Inter, e a Efí ainda aguarda as credenciais de homologação. Enquanto ele não entra em produção, o Pix é lançado à mão. As leituras por IA ficam desligadas até um modelo passar no eval e o provedor processar os dados no Brasil.</p>
       </article>
 
       <article id="fichinhas" class="case reveal" aria-labelledby="titulo-fichinhas">
@@ -547,8 +554,8 @@
         </div>
       </div>
       <div class="skill-group">
-        <h3>Pesquisa e Machine Learning</h3>
-        <div class="tags"><span class="tag">PyTorch</span><span class="tag">Scikit-learn</span><span class="tag">experimentação</span></div>
+        <h3>IA aplicada e Machine Learning</h3>
+        <div class="tags"><span class="tag">LLM com saída estruturada</span><span class="tag">Amazon Bedrock</span><span class="tag">Ollama</span><span class="tag">evals</span><span class="tag">PyTorch</span><span class="tag">Scikit-learn</span><span class="tag">experimentação</span></div>
       </div>
     </div>
   </section>
