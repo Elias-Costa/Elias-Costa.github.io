@@ -25,3 +25,4 @@ HTML, CSS e JavaScript puro. Sem framework, sem build step, sem dependências. �
 - `og-image.png` — imagem 1200×630 do card de compartilhamento (`og:image`)
 - `og-image.svg` — fonte vetorial do card; o PNG acompanha sua versão renderizada
 - `artigo-erbase-2025.pdf` — artigo publicado na ERBASE 2025, servido pelo site
+- `media/ecrx-caixa-demo.mp4` e `media/ecrx-caixa-demo.jpg` — demonstração do ECRX Caixa gravada com uma Conta fictícia, e a capa do vídeo
