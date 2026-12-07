@@ -93,6 +93,9 @@ header.site{
   padding:14px 16px;border-radius:6px;
   margin:0 0 8px;display:inline-block;max-width:100%;
 }
+/* duas linhas: a experiência primeiro, para quem procura se já houve emprego na área, e os produtos depois */
+.hero .signature span{display:block;}
+.hero .signature span + span{margin-top:6px;}
 .hero .signature a{text-decoration:none;border-bottom:1px solid var(--accent-soft);}
 .hero .signature a:hover{border-color:var(--accent);}
 .hero .sig-caption{font-size:13px;color:var(--ink-faint);margin-bottom:26px;}
